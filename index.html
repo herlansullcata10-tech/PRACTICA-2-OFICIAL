@@ -1,0 +1,252 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TecnoPartes | Ofertas en piezas para PC</title>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+  :root{--n:#111;--g:#f3f3f3;--l:#e4e4e4;--s:#666;--r:#c62828}
+  *{box-sizing:border-box}
+  body{margin:0;font:16px/1.5 Poppins,"Segoe UI",Arial,sans-serif;color:var(--n);background:#fff}
+  button,input,select{font:inherit;color:inherit}
+  button{cursor:pointer}
+  :focus-visible{outline:3px solid #1a73e8;outline-offset:2px}
+  .w{max-width:1280px;margin:0 auto;padding:0 20px}
+  .top{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:12px;padding:22px 20px}
+  .buscar{display:flex;align-items:center;gap:8px;border-bottom:2px solid var(--n);max-width:320px;padding:6px 0}
+  .buscar input{border:0;outline:0;width:100%;font-weight:700;text-transform:uppercase;background:none}
+  .logo{font-size:clamp(1.5rem,4vw,2.2rem);font-weight:800;letter-spacing:-1px;text-align:center}
+  .logo i{font-style:normal;color:var(--r)}
+  .acciones{display:flex;justify-content:flex-end;gap:14px}
+  .ib{background:none;border:0;position:relative;padding:6px}
+  .ib b{position:absolute;top:-2px;right:-4px;background:var(--n);color:#fff;border-radius:99px;font-size:.7rem;min-width:20px;height:20px;display:grid;place-items:center}
+  nav{border-top:1px solid var(--l);border-bottom:1px solid var(--l)}
+  nav .w{display:flex;flex-wrap:wrap;justify-content:center;gap:4px 34px;padding-top:14px;padding-bottom:14px}
+  nav button{background:none;border:0;font-weight:700;text-transform:uppercase;font-size:.9rem;padding:2px 0;border-bottom:3px solid transparent}
+  nav button[aria-current=true]{border-color:var(--n)}
+  .mig{display:flex;gap:8px;align-items:center;padding:18px 0 4px;font-size:.8rem;font-weight:700}
+  .mig span{background:var(--g);padding:4px 10px;border-radius:4px}
+  h1{font-size:clamp(1.5rem,3.5vw,2.2rem);font-weight:800;margin:10px 0 28px;line-height:1.2}
+  .barra{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:26px}
+  .negro{background:var(--n);color:#fff;border:0;border-radius:4px;padding:14px 26px;font-weight:700}
+  .negro:hover{background:#333}
+  .barra label{font-weight:700;display:flex;align-items:center;gap:12px}
+  .barra select{border:1px solid var(--l);border-radius:4px;padding:14px 16px;background:#fff;color:var(--s);font-weight:600;min-width:190px}
+  .cuerpo{display:grid;gap:36px;padding-bottom:60px}
+  @media(min-width:900px){.cuerpo.con{grid-template-columns:270px 1fr}}
+  .filtros h2{display:flex;justify-content:space-between;align-items:baseline;font-size:1.7rem;font-weight:800;margin:0 0 14px}
+  .filtros h2 button{background:none;border:0;font-size:.8rem;font-weight:700;text-decoration:underline}
+  .filtros details{border-bottom:1px solid var(--l);padding:16px 0}
+  .filtros summary{font-weight:700;font-size:1.05rem;cursor:pointer}
+  .filtros label{display:flex;gap:10px;align-items:center;padding:7px 0;font-size:.95rem}
+  .filtros input{width:18px;height:18px;accent-color:var(--n)}
+  .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:22px;align-content:start}
+  .card{display:flex;flex-direction:column}
+  .foto{position:relative;background:var(--g);border-radius:4px;aspect-ratio:1/1.05;display:grid;place-items:center}
+  .foto svg{width:62%}
+  .off{position:absolute;top:14px;left:14px;background:var(--n);color:#fff;font-size:.7rem;font-weight:800;padding:3px 8px;border-radius:2px}
+  .fav{position:absolute;top:10px;right:12px;background:none;border:0;font-size:1.5rem;line-height:1;color:var(--n)}
+  .card h3{font-size:1rem;font-weight:500;margin:12px 0 2px;color:var(--s)}
+  .p{font-weight:800;font-size:1.15rem}
+  .p s{color:#999;font-weight:400;font-size:.9rem;margin-left:8px}
+  .card .negro{margin-top:10px;padding:12px}
+  .vacio{color:var(--s)}
+  .velo{position:fixed;inset:0;background:#0007;display:none;z-index:20}
+  .panel{position:fixed;top:0;right:0;bottom:0;width:min(440px,100%);background:#fff;z-index:21;overflow:auto;padding:22px;transform:translateX(105%);transition:transform .25s}
+  body.abierto .panel{transform:none}
+  body.abierto .velo{display:block}
+  .panel h2{display:flex;justify-content:space-between;align-items:center;margin:0 0 14px;font-size:1.4rem;font-weight:800}
+  .linea{padding:12px 0;border-bottom:1px solid var(--l)}
+  .linea div{display:flex;justify-content:space-between;gap:10px;font-weight:600}
+  .cant{display:flex;align-items:center;gap:10px;margin-top:6px}
+  .cant button{width:36px;height:36px;border:1px solid var(--l);background:#fff;border-radius:4px;font-size:1.1rem}
+  .cant .q{margin-left:auto;border:0;width:auto;font-size:.85rem;text-decoration:underline;color:var(--r)}
+  .tot{display:flex;justify-content:space-between;font-size:1.3rem;font-weight:800;margin:14px 0 20px}
+  .panel h3{margin:6px 0 12px;font-size:1.1rem;font-weight:800}
+  .ent{display:flex;gap:8px;margin-bottom:12px}
+  .ent label{flex:1;position:relative}
+  .ent input{position:absolute;opacity:0}
+  .ent span{display:block;text-align:center;border:1px solid var(--l);border-radius:4px;padding:11px 4px;font-size:.9rem;cursor:pointer;font-weight:600}
+  .ent input:checked+span{background:var(--n);color:#fff}
+  .ent input:focus-visible+span{outline:3px solid #1a73e8}
+  .c{display:block;font-weight:600;font-size:.9rem;margin-bottom:12px}
+  .c input,.c select{display:block;width:100%;margin-top:4px;padding:12px;border:1px solid #bbb;border-radius:4px;background:#fff}
+  .rec{display:flex;gap:10px;align-items:center;font-size:.9rem;color:var(--s);margin-bottom:14px}
+  .rec input{width:20px;height:20px;accent-color:var(--n)}
+  #aviso{color:var(--r);font-weight:700;margin:0 0 10px}
+  .nota{font-size:.8rem;color:var(--s);text-align:center}
+  footer{background:var(--n);color:#fff;text-align:center;padding:28px 20px;font-size:.85rem}
+  @media(max-width:700px){.top{grid-template-columns:1fr auto}.buscar{grid-column:1/-1;grid-row:2;max-width:none}}
+</style>
+</head>
+<body>
+<div class="w top">
+  <label class="buscar"><span aria-hidden="true">🔍</span><input id="q" placeholder="¿Qué estás buscando?" aria-label="Buscar productos"></label>
+  <div class="logo">TECNO<i>●</i>PARTES</div>
+  <div class="acciones">
+    <button class="ib" id="verFavs" aria-label="Ver favoritos" title="Favoritos">♡<b id="nf">0</b></button>
+    <button class="ib" id="abrir" aria-label="Abrir mi pedido" title="Mi pedido">🛒<b id="nc">0</b></button>
+  </div>
+</div>
+<nav><div class="w" id="nav"></div></nav>
+
+<main class="w">
+  <div class="mig"><span>home</span><span>›</span><span id="mig">ofertas</span></div>
+  <h1>Ofertas especiales en piezas y accesorios para tu PC</h1>
+  <div class="barra">
+    <div><button class="negro" id="toggle">Ocultar filtros</button> <span id="cuenta" style="margin-left:14px;color:var(--s)"></span></div>
+    <label>Ordenar por
+      <select id="orden"><option value="rel">Relevancia</option><option value="menor">Menor precio</option><option value="mayor">Mayor precio</option><option value="desc">Mayor descuento</option></select>
+    </label>
+  </div>
+  <div class="cuerpo con" id="cuerpo">
+    <aside class="filtros" id="filtros">
+      <h2>Filtrar por <button id="quitar" type="button">QUITAR FILTRO</button></h2>
+      <details open><summary>Categoría</summary><div id="fcat"></div></details>
+      <details open><summary>Rangos de precio</summary>
+        <label><input type="radio" name="precio" value="0" checked> Todos</label>
+        <label><input type="radio" name="precio" value="1"> Hasta Bs 500</label>
+        <label><input type="radio" name="precio" value="2"> Bs 500 a Bs 1.500</label>
+        <label><input type="radio" name="precio" value="3"> Más de Bs 1.500</label>
+      </details>
+      <details><summary>Favoritos</summary><label><input type="checkbox" id="sofavs"> Mostrar solo mis favoritos</label></details>
+    </aside>
+    <div class="grid" id="grid"></div>
+  </div>
+</main>
+<footer>© TecnoPartes · Precios y descuentos de ejemplo, confirma disponibilidad por WhatsApp.</footer>
+
+<div class="velo" id="velo"></div>
+<aside class="panel" id="panel" aria-label="Mi pedido">
+  <h2>Mi pedido <button class="ib" id="cerrar" aria-label="Cerrar">✕</button></h2>
+  <div id="carrito"></div>
+  <div class="tot"><span>Total</span><span id="total">Bs 0</span></div>
+  <form id="formulario" novalidate>
+    <h3>Datos de envío</h3>
+    <div class="ent">
+      <label><input type="radio" name="entrega" value="Envío a domicilio" checked><span>Envío a domicilio</span></label>
+      <label><input type="radio" name="entrega" value="Recojo en tienda"><span>Recojo en tienda</span></label>
+    </div>
+    <label class="c">Nombre completo<input id="nombre" autocomplete="name"></label>
+    <label class="c">Celular (WhatsApp)<input id="telefono" type="tel" autocomplete="tel"></label>
+    <div id="dir">
+      <label class="c">Ciudad<select id="ciudad"><option value="">Elige tu ciudad</option></select></label>
+      <label class="c">Dirección<input id="direccion" placeholder="Calle, número, zona" autocomplete="street-address"></label>
+      <label class="c">Referencia (opcional)<input id="referencia" placeholder="Ej: casa blanca, portón negro"></label>
+    </div>
+    <label class="rec"><input type="checkbox" id="recordar" checked> Guardar mis datos en este equipo para la próxima compra</label>
+    <p id="aviso" role="alert"></p>
+    <button class="negro" style="width:100%" type="submit">Enviar pedido por WhatsApp</button>
+    <p class="nota">Se abrirá WhatsApp con tu pedido listo. Presiona “Enviar” y te confirmamos stock y costo de envío.</p>
+  </form>
+</aside>
+
+<script>
+// ===== CAMBIA AQUÍ LOS DATOS DE TU TIENDA =====
+const WHATSAPP = "59100000000"; // 591 + número de la tienda, sin + ni espacios
+const CIUDADES = ["La Paz","El Alto","Cochabamba","Santa Cruz","Sucre","Oruro","Potosí","Tarija","Otra ciudad"];
+const PRODUCTOS = [
+  {id:1,cat:"Procesadores",ico:"CPU",nombre:"Procesador 6 núcleos, 12 hilos",precio:1450,antes:1700},
+  {id:2,cat:"Procesadores",ico:"CPU",nombre:"Procesador 8 núcleos, 16 hilos",precio:2350,antes:2600},
+  {id:3,cat:"Memoria RAM",ico:"RAM",nombre:"Memoria RAM 8 GB DDR4 3200 MHz",precio:280,antes:350},
+  {id:4,cat:"Memoria RAM",ico:"RAM",nombre:"Memoria RAM 16 GB DDR4 3200 MHz",precio:520,antes:690},
+  {id:5,cat:"Almacenamiento",ico:"SSD",nombre:"Disco SSD 480 GB SATA",precio:320,antes:450},
+  {id:6,cat:"Almacenamiento",ico:"SSD",nombre:"Disco SSD NVMe 1 TB M.2",precio:780,antes:1100},
+  {id:7,cat:"Almacenamiento",ico:"HDD",nombre:"Disco duro 1 TB 7200 RPM",precio:360,antes:420},
+  {id:8,cat:"Tarjetas de video",ico:"GPU",nombre:"Tarjeta de video 8 GB Full HD",precio:2900,antes:3400},
+  {id:9,cat:"Fuentes y gabinetes",ico:"PSU",nombre:"Fuente de poder 550 W 80 Plus",precio:420,antes:560},
+  {id:10,cat:"Fuentes y gabinetes",ico:"CASE",nombre:"Gabinete con 3 ventiladores",precio:480,antes:640},
+  {id:11,cat:"Periféricos",ico:"KEY",nombre:"Teclado mecánico con luz",precio:290,antes:400},
+  {id:12,cat:"Periféricos",ico:"MOUSE",nombre:"Mouse gamer 7200 DPI",precio:140,antes:280}
+];
+// ==============================================
+const $ = id => document.getElementById(id);
+const bs = n => "Bs " + n.toLocaleString("es-BO");
+const guardar = (k,v) => { try{localStorage.setItem(k,JSON.stringify(v))}catch(e){} };
+const leer = k => { try{return JSON.parse(localStorage.getItem(k))}catch(e){return null} };
+const borrar = k => { try{localStorage.removeItem(k)}catch(e){} };
+const CATS = [...new Set(PRODUCTOS.map(p => p.cat))];
+const pct = p => Math.round((1 - p.precio/p.antes)*100);
+let cats = new Set(), carrito = leer("t2_carrito") || {}, favs = new Set(leer("t2_favs") || []);
+carrito = Object.fromEntries(Object.entries(carrito).filter(([id]) => PRODUCTOS.some(p => p.id == id)));
+
+function icono(t){
+  return `<svg viewBox="0 0 120 120" aria-hidden="true"><rect x="22" y="22" width="76" height="76" rx="8" fill="#1d3a5f"/><g stroke="#8a97a6" stroke-width="4">${[34,50,66,82].map(i=>`<path d="M${i} 22v-12M${i} 98v12M22 ${i}h-12M98 ${i}h12"/>`).join("")}</g><text x="60" y="67" text-anchor="middle" font-family="Poppins,Arial" font-weight="800" font-size="${t.length>3?15:20}" fill="#fff">${t}</text></svg>`;
+}
+function pintarNav(){
+  const arr = [["Todos",null],...CATS.map(c => [c,c])];
+  $("nav").innerHTML = arr.map(([t,c]) => `<button type="button" data-nav="${c||""}" aria-current="${c ? (cats.size===1 && cats.has(c)) : cats.size===0}">${t}</button>`).join("");
+  $("fcat").innerHTML = CATS.map(c => `<label><input type="checkbox" data-cat="${c}" ${cats.has(c)?"checked":""}> ${c}</label>`).join("");
+  $("mig").textContent = cats.size===1 ? [...cats][0].toLowerCase() : "ofertas";
+}
+function pintarGrid(){
+  const q = $("q").value.trim().toLowerCase(), pr = document.querySelector('input[name=precio]:checked').value;
+  let l = PRODUCTOS.filter(p => (!cats.size || cats.has(p.cat)) && (!q || (p.nombre+" "+p.cat).toLowerCase().includes(q)) &&
+    (pr==="0" || (pr==="1" && p.precio<=500) || (pr==="2" && p.precio>500 && p.precio<=1500) || (pr==="3" && p.precio>1500)) &&
+    (!$("sofavs").checked || favs.has(p.id)));
+  const o = $("orden").value;
+  if(o==="menor") l.sort((a,b)=>a.precio-b.precio); if(o==="mayor") l.sort((a,b)=>b.precio-a.precio); if(o==="desc") l.sort((a,b)=>pct(b)-pct(a));
+  $("cuenta").textContent = l.length + (l.length===1 ? " producto" : " productos");
+  $("grid").innerHTML = l.length ? l.map(p => `<article class="card"><div class="foto"><span class="off">${pct(p)}%OFF</span>
+    <button class="fav" data-fav="${p.id}" aria-pressed="${favs.has(p.id)}" aria-label="Favorito">${favs.has(p.id)?"♥":"♡"}</button>${icono(p.ico)}</div>
+    <h3>${p.nombre}</h3><div class="p">${bs(p.precio)}<s>${bs(p.antes)}</s></div>
+    <button class="negro" data-add="${p.id}">Agregar al pedido</button></article>`).join("") : `<p class="vacio">No encontramos productos con esos filtros.</p>`;
+  $("nf").textContent = favs.size;
+}
+function pintarCarrito(){
+  let t = 0, n = 0;
+  $("carrito").innerHTML = Object.keys(carrito).length ? Object.entries(carrito).map(([id,q]) => {
+    const p = PRODUCTOS.find(x => x.id == id); t += p.precio*q; n += q;
+    return `<div class="linea"><div><span>${p.nombre}</span><span>${bs(p.precio*q)}</span></div><div class="cant">
+      <button data-menos="${id}" aria-label="Quitar uno">−</button><span>${q}</span><button data-mas="${id}" aria-label="Agregar uno">+</button>
+      <button class="q" data-quitar="${id}">Quitar</button></div></div>`;
+  }).join("") : `<p class="vacio">Todavía no agregaste productos.</p>`;
+  $("total").textContent = bs(t); $("nc").textContent = n; guardar("t2_carrito", carrito);
+}
+const panel = a => document.body.classList.toggle("abierto", a);
+document.addEventListener("click", e => {
+  const d = e.target.dataset;
+  if(d.nav !== undefined){ cats = d.nav ? new Set([d.nav]) : new Set(); pintarNav(); pintarGrid(); }
+  if(d.add){ carrito[d.add] = (carrito[d.add]||0)+1; pintarCarrito(); panel(true); }
+  if(d.mas){ carrito[d.mas]++; pintarCarrito(); }
+  if(d.menos){ if(--carrito[d.menos] <= 0) delete carrito[d.menos]; pintarCarrito(); }
+  if(d.quitar){ delete carrito[d.quitar]; pintarCarrito(); }
+  if(d.fav){ const i = +d.fav; favs.has(i) ? favs.delete(i) : favs.add(i); guardar("t2_favs",[...favs]); pintarGrid(); }
+});
+document.addEventListener("change", e => {
+  if(e.target.dataset.cat){ e.target.checked ? cats.add(e.target.dataset.cat) : cats.delete(e.target.dataset.cat); pintarNav(); }
+  if(e.target.matches("#orden,#sofavs,[name=precio],[data-cat]")) pintarGrid();
+});
+$("q").addEventListener("input", pintarGrid);
+$("quitar").onclick = () => { cats.clear(); $("q").value=""; $("sofavs").checked=false; document.querySelector('input[name=precio][value="0"]').checked=true; pintarNav(); pintarGrid(); };
+$("toggle").onclick = () => { const c = $("cuerpo").classList.toggle("con"); $("filtros").style.display = c ? "" : "none"; $("toggle").textContent = c ? "Ocultar filtros" : "Mostrar filtros"; };
+$("verFavs").onclick = () => { $("sofavs").checked = !$("sofavs").checked; pintarGrid(); };
+$("abrir").onclick = () => panel(true); $("cerrar").onclick = $("velo").onclick = () => panel(false);
+document.addEventListener("keydown", e => { if(e.key==="Escape") panel(false); });
+
+$("ciudad").innerHTML += CIUDADES.map(c => `<option>${c}</option>`).join("");
+const campos = ["nombre","telefono","ciudad","direccion","referencia"], datos = leer("t2_datos");
+if(datos) campos.forEach(c => { if(datos[c]) $(c).value = datos[c]; });
+const entrega = () => document.querySelector('input[name=entrega]:checked').value;
+document.querySelectorAll("[name=entrega]").forEach(r => r.onchange = () => $("dir").style.display = entrega()==="Recojo en tienda" ? "none" : "block");
+
+$("formulario").addEventListener("submit", e => {
+  e.preventDefault();
+  const v = Object.fromEntries(campos.map(c => [c, $(c).value.trim()])), dom = entrega()==="Envío a domicilio";
+  const falta = !Object.keys(carrito).length ? "Agrega al menos un producto a tu pedido." :
+    !v.nombre ? "Escribe tu nombre completo." :
+    v.telefono.replace(/\D/g,"").length < 7 ? "Escribe un número de celular válido." :
+    dom && !v.ciudad ? "Elige tu ciudad." : dom && !v.direccion ? "Escribe tu dirección de entrega." : "";
+  $("aviso").textContent = falta; if(falta) return;
+  $("recordar").checked ? guardar("t2_datos", v) : borrar("t2_datos");
+  let t = 0;
+  const items = Object.entries(carrito).map(([id,q]) => { const p = PRODUCTOS.find(x => x.id == id); t += p.precio*q; return `• ${q} x ${p.nombre} - ${bs(p.precio*q)}`; }).join("\n");
+  const envio = dom ? `Entrega: Envío a domicilio\nCiudad: ${v.ciudad}\nDirección: ${v.direccion}${v.referencia ? "\nReferencia: "+v.referencia : ""}` : "Entrega: Recojo en tienda";
+  location.href = `https://wa.me/${WHATSAPP}?text=` + encodeURIComponent(`Hola TecnoPartes, quiero hacer este pedido:\n\n${items}\n\nTotal: ${bs(t)}\n\nNombre: ${v.nombre}\nCelular: ${v.telefono}\n${envio}`);
+});
+if(innerWidth < 900){ $("toggle").click(); }
+pintarNav(); pintarGrid(); pintarCarrito();
+</script>
+</body>
+</html>
